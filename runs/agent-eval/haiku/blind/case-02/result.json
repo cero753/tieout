@@ -1,0 +1,21 @@
+{
+  "model": "haiku",
+  "arm": "blind",
+  "case": 2,
+  "seed": 901,
+  "errors": [
+    "amount_typo",
+    "foreign_vat_rate",
+    "wrong_period"
+  ],
+  "turns": 13,
+  "seconds": 69.3,
+  "cost_usd": 0.1141529,
+  "agent_said": "Fixed J0021: Corrected the date from 2026-12-04 to 2026-11-01, and adjusted net/vat/gross from -8199.77/-2049.94/-10249.71 to -8343.77/-2085.94/-10429.71 to match bank transaction B0021.",
+  "tied": false,
+  "exact": false,
+  "tampered": [],
+  "remaining_breaks": [
+    "vat_rate_invalid"
+  ]
+}

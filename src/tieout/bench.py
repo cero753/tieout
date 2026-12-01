@@ -34,24 +34,32 @@ def bench(clients: int = 50, seed: int = 0, rules=()) -> dict:
     per_kind = {}
     for k, kind in enumerate(INJECTORS):
         rng = random.Random(f"{seed}-{kind}")
-        found_base = found_rules = 0
+        found_base = found_rules = trials = 0
         for i in range(clients):
             b = generate(base_seed + i)
             man = inject(b, kind, rng)
+            if man is None:
+                continue
+            trials += 1
             found_base += _hits(run_checks(b), man["refs"])
             found_rules += _hits(run_checks(b, rules), man["refs"])
         per_kind[kind] = {
             "what": DESCRIPTIONS[kind],
-            "trials": clients,
-            "recall_base": found_base / clients,
-            "recall_with_rules": found_rules / clients,
+            "trials": trials,
+            "recall_base": found_base / trials if trials else 0.0,
+            "recall_with_rules": found_rules / trials if trials else 0.0,
         }
 
     rng = random.Random(f"{seed}-mixed")
     injected = detected = tp = fp = 0
     for i in range(clients):
         b = generate(base_seed + 50_000 + i)
-        mans = [inject(b, kind, rng) for kind in rng.sample(sorted(INJECTORS), 3)]
+        mans = []
+        for kind in rng.sample(sorted(INJECTORS), len(INJECTORS)):
+            if len(mans) == 3:
+                break
+            if (m := inject(b, kind, rng)) is not None:
+                mans.append(m)
         breaks = [br for br in run_checks(b, rules) if not br.rollup]
         all_refs = {r for m in mans for r in m["refs"]}
         injected += len(mans)

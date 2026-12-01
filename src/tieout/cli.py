@@ -19,7 +19,7 @@ from pathlib import Path
 from . import rules as rules_mod
 from .bench import bench, to_markdown
 from .checks import EXPLAIN, report, run_checks
-from .gen import INJECTORS, generate, inject
+from .gen import DK_NAMES, INJECTORS, UK_NAMES, generate, inject
 from .model import Books
 
 EPILOG = """\
@@ -136,7 +136,13 @@ def cmd_explain(a) -> int:
 def cmd_gen(a) -> int:
     b = generate(a.seed, a.country)
     rng = random.Random(a.seed)
-    manifest = [inject(b, k, rng) for k in a.inject]
+    manifest = []
+    for k in a.inject:
+        m = inject(b, k, rng)
+        if m is None:
+            print(f"tieout: these books have nothing for {k} to target, skipped", file=sys.stderr)
+        else:
+            manifest.append(m)
     b.save(a.out)
     if manifest:
         (Path(a.out) / "_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -149,9 +155,15 @@ def cmd_demo(a) -> int:
     root = Path(a.out)
     fleet = root / "fleet"
     quirky = []
+    used: set[str] = set()
     for i in range(a.clients):
         quirks = ("aws_to_general",) if i % 5 == 2 else ()
         b = generate(100 + i, quirks=quirks)
+        if b.company.name in used:  # keep demo names unique; names never touch the rng
+            pool = UK_NAMES if b.company.country == "UK" else DK_NAMES
+            suffix = " Ltd" if b.company.country == "UK" else " ApS"
+            b.company.name = next(n + suffix for n in pool if n + suffix not in used)
+        used.add(b.company.name)
         d = fleet / f"client-{i + 1:02d}"
         if i == 6:
             rng = random.Random(7)
@@ -176,6 +188,13 @@ def cmd_bench(a) -> int:
     rules = rules_mod.load_rules(a.rules) if a.rules else [rules_mod.parse_rule(rules_mod.AWS_CORRECTION)]
     r = bench(a.clients, a.seed, rules)
     print(json.dumps(r, indent=2) if a.format == "json" else to_markdown(r))
+    return 0
+
+
+def cmd_agent_eval(a) -> int:
+    from .agent_eval import run, to_markdown
+    summary = run(a.models, a.arms, a.cases, a.seed, Path(a.out))
+    print(to_markdown(summary, a.cases))
     return 0
 
 
@@ -226,6 +245,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--rules", help="rules dir (default: the bundled AWS correction)")
     s.add_argument("--format", choices=["json", "markdown"], default="markdown")
     s.set_defaults(fn=cmd_bench)
+
+    s = sub.add_parser("agent-eval", help="run Claude Code on seeded months, with and without tieout, and score it")
+    s.add_argument("--models", nargs="+", default=["haiku", "sonnet"])
+    s.add_argument("--arms", nargs="+", default=["verifier", "blind"], choices=["verifier", "blind"])
+    s.add_argument("--cases", type=int, default=5)
+    s.add_argument("--seed", type=int, default=900)
+    s.add_argument("--out", default="runs/agent-eval")
+    s.set_defaults(fn=cmd_agent_eval)
     return p
 
 

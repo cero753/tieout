@@ -20,9 +20,15 @@ from .model import (STANDARD_RATE, TAX_RATES, BankLine, Books, Company,
 PERIOD = "2026-11"
 
 UK_NAMES = ["Hartley Florals", "Northbank Coffee", "Pemberton Digital", "Ashdown Ceramics", "Fenwick Bikes",
-            "Calder Studio", "Marlow Botanicals", "Kestrel Analytics", "Thornbury Tea", "Wexley Prints"]
+            "Calder Studio", "Marlow Botanicals", "Kestrel Analytics", "Thornbury Tea", "Wexley Prints",
+            "Elm Row Bakery", "Saltash Surf", "Brindle Pet Supply", "Quayside Candles", "Larkhill Labs",
+            "Mossgate Interiors", "Tidewell Skincare", "Corrie Knitwear", "Bramble Toys", "Ironbridge Audio",
+            "Holloway Books", "Penrose Optics", "Wildmoor Gin", "Stanmore Cycles", "Kingsland Records"]
 DK_NAMES = ["Nordlys Blomster", "Havn Kaffe", "Skov Design", "Fjord Keramik", "Lys Studio",
-            "Bølge Tekstil", "Krone Analytics", "Mørk Chokolade", "Vind Cykler", "Sund Hudpleje"]
+            "Bølge Tekstil", "Krone Analytics", "Mørk Chokolade", "Vind Cykler", "Sund Hudpleje",
+            "Strand Møbler", "Ravn Software", "Eng Te", "Sø Smykker", "Klit Surf",
+            "Hav Fisk", "Lærke Legetøj", "Bro Lyd", "Gran Interiør", "Mølle Bageri",
+            "Tårn Optik", "Bakke Gin", "Kyst Cykler", "Lind Bøger", "Vest Plader"]
 CUSTOMERS = ["Brightwell Events", "Oakfield Hotels", "Linden Partners", "Rivermead School", "Corbel Architects",
              "Halcyon Media", "Saltmarsh Foods", "Greyfriars Ltd", "Juniper Health", "Meridian Labs"]
 SUPPLIERS = ["Covent Garden Wholesale", "Dutch Flower Group", "Packhelp", "Smurfit Westrock", "Bunzl"]
@@ -47,7 +53,7 @@ def _day(d: int) -> str:
     return f"{PERIOD}-{d:02d}"
 
 
-def generate(seed: int, country: str | None = None, quirks: tuple[str, ...] = ()) -> Books:
+def generate(seed: int, country: str | None = None, quirks: tuple[str, ...] = (), name: str | None = None) -> Books:
     rng = random.Random(seed)
     country = country or rng.choice(["UK", "DK"])
     mult = 1 if country == "UK" else 7  # rough GBP to DKK scale
@@ -55,7 +61,7 @@ def generate(seed: int, country: str | None = None, quirks: tuple[str, ...] = ()
     kind_to_code = {"std": std, "zero": "0", "exempt": "exempt", "none": "none"}
     names = UK_NAMES if country == "UK" else DK_NAMES
     company = Company(
-        name=f"{names[seed % len(names)]} {'Ltd' if country == 'UK' else 'ApS'}",
+        name=f"{name or names[seed % len(names)]} {'Ltd' if country == 'UK' else 'ApS'}",
         country=country,
         period=PERIOD,
         opening_balance=money(rng.uniform(5000, 80000) * mult),
@@ -231,6 +237,11 @@ DESCRIPTIONS = {
 }
 
 
-def inject(b: Books, kind: str, rng: random.Random) -> dict:
-    refs = INJECTORS[kind](b, rng)
+def inject(b: Books, kind: str, rng: random.Random) -> dict | None:
+    """Seed one error. Returns None when these books have nothing to target
+    (no AWS line, no payouts, or an earlier injection removed the candidates)."""
+    try:
+        refs = INJECTORS[kind](b, rng)
+    except (IndexError, StopIteration):  # rng.choice / next() on an empty candidate list
+        return None
     return {"kind": kind, "refs": refs, "what": DESCRIPTIONS[kind]}

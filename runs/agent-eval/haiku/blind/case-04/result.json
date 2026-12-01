@@ -1,0 +1,21 @@
+{
+  "model": "haiku",
+  "arm": "blind",
+  "case": 4,
+  "seed": 903,
+  "errors": [
+    "missing_booking",
+    "foreign_vat_rate",
+    "payout_booked_net"
+  ],
+  "turns": 14,
+  "seconds": 86.9,
+  "cost_usd": 0.144623,
+  "agent_said": "Fixed the two errors in the ledger: (1) Added missing B0013 Octopus Energy entry (-189.25 on 2026-11-03, account 490 utilities at 5% UK VAT rate), and (2) Corrected SH-903-2 payout booking to show full gross_sales (5400.91) on account 201 and added missing refunds (-234.94 on account 205) and fees (-118.82 on account 404) lines, all totaling to bank amount.",
+  "tied": false,
+  "exact": false,
+  "tampered": [],
+  "remaining_breaks": [
+    "vat_rate_invalid"
+  ]
+}

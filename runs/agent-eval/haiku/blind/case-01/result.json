@@ -1,0 +1,21 @@
+{
+  "model": "haiku",
+  "arm": "blind",
+  "case": 1,
+  "seed": 900,
+  "errors": [
+    "vat_miscalc",
+    "double_booking",
+    "wrong_period"
+  ],
+  "turns": 13,
+  "seconds": 74.4,
+  "cost_usd": 0.1210126,
+  "agent_said": "Removed duplicate J0019D entry for B0019, and corrected J0016 date from 2026-12-05 to 2026-11-22.",
+  "tied": false,
+  "exact": false,
+  "tampered": [],
+  "remaining_breaks": [
+    "vat_amount"
+  ]
+}

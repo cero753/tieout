@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
+      - name: Benchmark smoke run on several seeds
+        run: for s in 0 1 2 3 4; do uv run tieout bench --clients 50 --seed $s > /dev/null; done
+      - name: Demo end to end
+        run: |
+          uv run tieout demo demo
+          cd demo
+          uv run tieout check fleet/client-01
+          ! uv run tieout check fleet/client-07
+          uv run tieout learn corrections/aws-is-software.toml --fleet fleet

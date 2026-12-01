@@ -1,0 +1,22 @@
+{
+  "model": "haiku",
+  "arm": "blind",
+  "case": 5,
+  "seed": 904,
+  "errors": [
+    "foreign_vat_rate",
+    "vat_miscalc",
+    "wrong_period"
+  ],
+  "turns": 11,
+  "seconds": 59.8,
+  "cost_usd": 0.10160779999999998,
+  "agent_said": "Fixed J0017 date from 2026-12-01 to 2026-11-11 to match the bank transaction date (B0017) and keep all entries within November period.",
+  "tied": false,
+  "exact": false,
+  "tampered": [],
+  "remaining_breaks": [
+    "vat_rate_invalid",
+    "vat_amount"
+  ]
+}

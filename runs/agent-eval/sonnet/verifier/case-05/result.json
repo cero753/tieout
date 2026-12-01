@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "verifier",
+  "case": 5,
+  "seed": 904,
+  "errors": [
+    "foreign_vat_rate",
+    "vat_miscalc",
+    "wrong_period"
+  ],
+  "turns": 8,
+  "seconds": 36.6,
+  "cost_usd": 0.1652402,
+  "agent_said": "The books now tie. I fixed three breaks in `books/ledger.csv`: recoded J0022 from the invalid DK rate 20 to 25 and recomputed its VAT/net from gross (-4187.93 / -16751.73), corrected J0002's VAT/net to the properly computed 25% amounts (3484.67 / 13938.66), and redated J0017 from 2026-12-01 to 2026-11-11 to match when it actually cleared the bank.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

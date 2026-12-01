@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "blind",
+  "case": 3,
+  "seed": 902,
+  "errors": [
+    "wrong_period",
+    "foreign_vat_rate",
+    "amount_typo"
+  ],
+  "turns": 16,
+  "seconds": 88.2,
+  "cost_usd": 0.1531528,
+  "agent_said": "Fixed 3 errors: J0021 VAT correction (-2688.59 gross, net -2150.87, VAT -537.72), J0032 tax rate from 20 to 25 with VAT recalculation (net -2961.03, VAT -740.26), and J0028 date from 2026-12-02 to 2026-11-08.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

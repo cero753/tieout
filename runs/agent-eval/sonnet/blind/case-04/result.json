@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "blind",
+  "case": 4,
+  "seed": 903,
+  "errors": [
+    "missing_booking",
+    "foreign_vat_rate",
+    "payout_booked_net"
+  ],
+  "turns": 14,
+  "seconds": 88.9,
+  "cost_usd": 0.37180899999999995,
+  "agent_said": "Books now tie out with zero breaks.\n\nI fixed three errors in `ledger.csv`: booked the missing Octopus Energy bank line (B0013, account 445 Utilities, 20% VAT); split the Shopify SH-903-2 payout (B0007) into separate gross sales/refunds/fees lines instead of the net-only entry; and corrected SH-903-4's sales line from the invalid UK tax rate \"25\" to \"20\", recomputing VAT and net accordingly.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

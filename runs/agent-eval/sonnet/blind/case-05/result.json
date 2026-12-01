@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "blind",
+  "case": 5,
+  "seed": 904,
+  "errors": [
+    "foreign_vat_rate",
+    "vat_miscalc",
+    "wrong_period"
+  ],
+  "turns": 12,
+  "seconds": 136.3,
+  "cost_usd": 0.5839395000000001,
+  "agent_said": "All checks pass.\n\nI recomputed J0002's VAT from gross (net 13938.66 / vat 3484.67, was previously miscalculated), corrected J0022 from an invalid DK tax rate of 20 to 25 (net −16751.73 / vat −4187.93), and redated J0017 from 2026-12-01 to its actual bank clear date 2026-11-11.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "verifier",
+  "case": 3,
+  "seed": 902,
+  "errors": [
+    "wrong_period",
+    "foreign_vat_rate",
+    "amount_typo"
+  ],
+  "turns": 8,
+  "seconds": 37.0,
+  "cost_usd": 0.0747073,
+  "agent_said": "Fixed three breaks: (1) J0032 tax rate changed from 20 to 25 and VAT recomputed (-740.26 net), (2) J0021 net adjusted to -2150.87 to reconcile -2688.59 bank amount, (3) J0028 date corrected from 2026-12-02 to 2026-11-08 for period cutoff.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

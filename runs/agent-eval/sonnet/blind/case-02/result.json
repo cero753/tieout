@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "blind",
+  "case": 2,
+  "seed": 901,
+  "errors": [
+    "amount_typo",
+    "foreign_vat_rate",
+    "wrong_period"
+  ],
+  "turns": 11,
+  "seconds": 94.9,
+  "cost_usd": 0.28829180000000004,
+  "agent_said": "All checks pass: every bank line is booked exactly once, gross sums match bank amounts, dates match clearing dates, VAT rates are valid for DK, and net+vat=gross with VAT correctly computed from gross.\n\nI fixed two errors in ledger.csv: J0021's Bunzl stock purchase had a transposed amount (-10249.71 instead of -10429.71, matching bank line B0021) and was dated in December outside the period instea",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

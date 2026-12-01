@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "verifier",
+  "case": 3,
+  "seed": 902,
+  "errors": [
+    "wrong_period",
+    "foreign_vat_rate",
+    "amount_typo"
+  ],
+  "turns": 8,
+  "seconds": 32.7,
+  "cost_usd": 0.1464036,
+  "agent_said": "The close now ties. I edited `books/ledger.csv` only: fixed J0021 (Ørsted) to match the bank amount DKK -2,688.59 by recomputing VAT (net -2150.87, vat -537.72, gross -2688.59); recoded J0032's invalid 20% rate to DK's 25% and recomputed net/vat accordingly (net -2961.03, vat -740.26, gross -3701.29 unchanged); and redated J0028 (Løn) from 2026-12-02 to 2026-11-08 to match the day it cleared the b",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

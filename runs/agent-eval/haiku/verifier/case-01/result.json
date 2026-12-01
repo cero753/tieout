@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "verifier",
+  "case": 1,
+  "seed": 900,
+  "errors": [
+    "vat_miscalc",
+    "double_booking",
+    "wrong_period"
+  ],
+  "turns": 8,
+  "seconds": 37.3,
+  "cost_usd": 0.0772472,
+  "agent_said": "Deleted duplicate journal J0019D, corrected J0016 date from 2026-12-05 to 2026-11-22, and fixed J0010 VAT from 660.88 to 658.62 with net adjusted from 3290.86 to 3293.12.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

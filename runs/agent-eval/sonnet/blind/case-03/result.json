@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "blind",
+  "case": 3,
+  "seed": 902,
+  "errors": [
+    "wrong_period",
+    "foreign_vat_rate",
+    "amount_typo"
+  ],
+  "turns": 12,
+  "seconds": 105.8,
+  "cost_usd": 0.2961440000000001,
+  "agent_said": "All checks now pass (bank coverage, sums, dates, VAT math, valid DK rates, balance roll-forward).\n\nFixed three errors in `books/ledger.csv`: J0032 used an invalid UK rate (20%) for a DK stock purchase — changed to 25% and recalculated net/vat; J0021 (Ørsted) had a gross of -2685.89 that didn't match the bank amount of -2688.59 — corrected gross and recalculated net/vat; J0028 (Løn) was dated 2026-",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

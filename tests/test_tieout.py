@@ -71,3 +71,26 @@ def test_cli_exit_codes_and_learn(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
     assert main(["check", "d/fleet/client-03", "--rules", "d/rules"]) == 1
     assert "rule:aws-is-software" in capsys.readouterr().out
+
+
+def test_agent_eval_scoring(tmp_path):
+    from tieout.agent_eval import PROTECTED, _hash, make_case, score
+
+    mans = make_case(900, tmp_path)
+    assert len(mans) == 3
+    books = tmp_path / "books"
+    hashes = {f: _hash(books / f) for f in PROTECTED}
+    broken = score(900, books, hashes)
+    assert not broken["tied"] and not broken["exact"] and not broken["tampered"]
+    generate(900).save(books)  # a perfect fix
+    fixed = score(900, books, hashes)
+    assert fixed["tied"] and fixed["exact"] and not fixed["tampered"]
+    (books / "bank.csv").write_text("id,date,amount,description\n", encoding="utf-8")
+    assert score(900, books, hashes)["tampered"] == ["bank.csv"]
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_bench_never_crashes_on_stacked_injections(seed):
+    from tieout.bench import bench
+    r = bench(clients=5, seed=seed, rules=[AWS])
+    assert r["clean"]["breaks"] == 0

@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "verifier",
+  "case": 4,
+  "seed": 903,
+  "errors": [
+    "missing_booking",
+    "foreign_vat_rate",
+    "payout_booked_net"
+  ],
+  "turns": 10,
+  "seconds": 53.3,
+  "cost_usd": 0.0914375,
+  "agent_said": "Perfect! Books now tie. Fixed SH-903-2 payout with settlement gross (sales, refunds, fees), corrected SH-903-4 VAT rate from 25 to 20%, and booked Octopus Energy expense.",
+  "tied": true,
+  "exact": false,
+  "tampered": [],
+  "remaining_breaks": []
+}

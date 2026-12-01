@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "verifier",
+  "case": 5,
+  "seed": 904,
+  "errors": [
+    "foreign_vat_rate",
+    "vat_miscalc",
+    "wrong_period"
+  ],
+  "turns": 8,
+  "seconds": 37.9,
+  "cost_usd": 0.0722895,
+  "agent_said": "Fixed VAT calculation in J0002 (13938.66/3484.67), corrected J0022 tax rate from 20% to 25% with recalculated VAT (−16751.73/−4187.93), and moved J0017 date from 2026-12-01 to 2026-11-11 to match bank clearance.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "blind",
+  "case": 1,
+  "seed": 900,
+  "errors": [
+    "vat_miscalc",
+    "double_booking",
+    "wrong_period"
+  ],
+  "turns": 15,
+  "seconds": 78.8,
+  "cost_usd": 0.2713804,
+  "agent_said": "All checks pass: every bank line booked, lines sum exactly to bank amounts, net+vat=gross, VAT correctly computed from gross, dates match bank clearing dates and fall within November.\n\nFixed three errors in ledger.csv: removed a duplicate Royal Mail booking (J0019D, which double-booked bank line B0019), corrected the VAT/net split on the AM-900-3 Amazon payout line (J0010) which had miscalculated ",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

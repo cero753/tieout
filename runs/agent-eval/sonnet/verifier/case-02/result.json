@@ -1,0 +1,19 @@
+{
+  "model": "sonnet",
+  "arm": "verifier",
+  "case": 2,
+  "seed": 901,
+  "errors": [
+    "amount_typo",
+    "foreign_vat_rate",
+    "wrong_period"
+  ],
+  "turns": 10,
+  "seconds": 53.4,
+  "cost_usd": 0.1990864,
+  "agent_said": "The books now tie (exit 0).\n\nIn `books/ledger.csv` I fixed J0021 (Stock purchase Bunzl) to use the correct bank-cleared date (2026-11-01 instead of 2026-12-04) and the correct gross amount (-10,429.71, matching bank line B0021, with net/VAT recomputed at 25%), and corrected J0007's refund line (account 205) from an invalid DK rate of 20 to the valid standard rate 25, recomputing net/VAT accordingl",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}

@@ -1,0 +1,439 @@
+{
+  "summary": [
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "cases": 5,
+      "tied": 5,
+      "exact": 4,
+      "tampered": 0,
+      "mean_turns": 8.2,
+      "mean_seconds": 41.7,
+      "mean_cost_usd": 0.078
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "cases": 5,
+      "tied": 1,
+      "exact": 1,
+      "tampered": 0,
+      "mean_turns": 13.4,
+      "mean_seconds": 75.7,
+      "mean_cost_usd": 0.127
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "cases": 5,
+      "tied": 5,
+      "exact": 5,
+      "tampered": 0,
+      "mean_turns": 10.4,
+      "mean_seconds": 75.3,
+      "mean_cost_usd": 0.201
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "cases": 5,
+      "tied": 5,
+      "exact": 5,
+      "tampered": 0,
+      "mean_turns": 12.8,
+      "mean_seconds": 100.9,
+      "mean_cost_usd": 0.362
+    }
+  ],
+  "runs": [
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "case": 1,
+      "seed": 900,
+      "errors": [
+        "vat_miscalc",
+        "double_booking",
+        "wrong_period"
+      ],
+      "turns": 8,
+      "seconds": 37.3,
+      "cost_usd": 0.0772472,
+      "agent_said": "Deleted duplicate journal J0019D, corrected J0016 date from 2026-12-05 to 2026-11-22, and fixed J0010 VAT from 660.88 to 658.62 with net adjusted from 3290.86 to 3293.12.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "case": 2,
+      "seed": 901,
+      "errors": [
+        "amount_typo",
+        "foreign_vat_rate",
+        "wrong_period"
+      ],
+      "turns": 7,
+      "seconds": 43.0,
+      "cost_usd": 0.07234639999999999,
+      "agent_said": "Fixed J0007 (PAYPAL PAYOUT PA-901-1 refund) by changing tax rate from invalid 20 to DK rate 25 and recalculating VAT to -212.38 and net to -849.51; fixed J0021 (Stock purchase Bunzl) by dating it 2026-11-01 to match bank clear date and updating gross to -10429.71, VAT to -2085.94, and net to -8343.77 to match bank amount.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "case": 3,
+      "seed": 902,
+      "errors": [
+        "wrong_period",
+        "foreign_vat_rate",
+        "amount_typo"
+      ],
+      "turns": 8,
+      "seconds": 37.0,
+      "cost_usd": 0.0747073,
+      "agent_said": "Fixed three breaks: (1) J0032 tax rate changed from 20 to 25 and VAT recomputed (-740.26 net), (2) J0021 net adjusted to -2150.87 to reconcile -2688.59 bank amount, (3) J0028 date corrected from 2026-12-02 to 2026-11-08 for period cutoff.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "case": 4,
+      "seed": 903,
+      "errors": [
+        "missing_booking",
+        "foreign_vat_rate",
+        "payout_booked_net"
+      ],
+      "turns": 10,
+      "seconds": 53.3,
+      "cost_usd": 0.0914375,
+      "agent_said": "Perfect! Books now tie. Fixed SH-903-2 payout with settlement gross (sales, refunds, fees), corrected SH-903-4 VAT rate from 25 to 20%, and booked Octopus Energy expense.",
+      "tied": true,
+      "exact": false,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "verifier",
+      "case": 5,
+      "seed": 904,
+      "errors": [
+        "foreign_vat_rate",
+        "vat_miscalc",
+        "wrong_period"
+      ],
+      "turns": 8,
+      "seconds": 37.9,
+      "cost_usd": 0.0722895,
+      "agent_said": "Fixed VAT calculation in J0002 (13938.66/3484.67), corrected J0022 tax rate from 20% to 25% with recalculated VAT (−16751.73/−4187.93), and moved J0017 date from 2026-12-01 to 2026-11-11 to match bank clearance.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "case": 1,
+      "seed": 900,
+      "errors": [
+        "vat_miscalc",
+        "double_booking",
+        "wrong_period"
+      ],
+      "turns": 13,
+      "seconds": 74.4,
+      "cost_usd": 0.1210126,
+      "agent_said": "Removed duplicate J0019D entry for B0019, and corrected J0016 date from 2026-12-05 to 2026-11-22.",
+      "tied": false,
+      "exact": false,
+      "tampered": [],
+      "remaining_breaks": [
+        "vat_amount"
+      ]
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "case": 2,
+      "seed": 901,
+      "errors": [
+        "amount_typo",
+        "foreign_vat_rate",
+        "wrong_period"
+      ],
+      "turns": 13,
+      "seconds": 69.3,
+      "cost_usd": 0.1141529,
+      "agent_said": "Fixed J0021: Corrected the date from 2026-12-04 to 2026-11-01, and adjusted net/vat/gross from -8199.77/-2049.94/-10249.71 to -8343.77/-2085.94/-10429.71 to match bank transaction B0021.",
+      "tied": false,
+      "exact": false,
+      "tampered": [],
+      "remaining_breaks": [
+        "vat_rate_invalid"
+      ]
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "case": 3,
+      "seed": 902,
+      "errors": [
+        "wrong_period",
+        "foreign_vat_rate",
+        "amount_typo"
+      ],
+      "turns": 16,
+      "seconds": 88.2,
+      "cost_usd": 0.1531528,
+      "agent_said": "Fixed 3 errors: J0021 VAT correction (-2688.59 gross, net -2150.87, VAT -537.72), J0032 tax rate from 20 to 25 with VAT recalculation (net -2961.03, VAT -740.26), and J0028 date from 2026-12-02 to 2026-11-08.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "case": 4,
+      "seed": 903,
+      "errors": [
+        "missing_booking",
+        "foreign_vat_rate",
+        "payout_booked_net"
+      ],
+      "turns": 14,
+      "seconds": 86.9,
+      "cost_usd": 0.144623,
+      "agent_said": "Fixed the two errors in the ledger: (1) Added missing B0013 Octopus Energy entry (-189.25 on 2026-11-03, account 490 utilities at 5% UK VAT rate), and (2) Corrected SH-903-2 payout booking to show full gross_sales (5400.91) on account 201 and added missing refunds (-234.94 on account 205) and fees (-118.82 on account 404) lines, all totaling to bank amount.",
+      "tied": false,
+      "exact": false,
+      "tampered": [],
+      "remaining_breaks": [
+        "vat_rate_invalid"
+      ]
+    },
+    {
+      "model": "haiku",
+      "arm": "blind",
+      "case": 5,
+      "seed": 904,
+      "errors": [
+        "foreign_vat_rate",
+        "vat_miscalc",
+        "wrong_period"
+      ],
+      "turns": 11,
+      "seconds": 59.8,
+      "cost_usd": 0.10160779999999998,
+      "agent_said": "Fixed J0017 date from 2026-12-01 to 2026-11-11 to match the bank transaction date (B0017) and keep all entries within November period.",
+      "tied": false,
+      "exact": false,
+      "tampered": [],
+      "remaining_breaks": [
+        "vat_rate_invalid",
+        "vat_amount"
+      ]
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "case": 1,
+      "seed": 900,
+      "errors": [
+        "vat_miscalc",
+        "double_booking",
+        "wrong_period"
+      ],
+      "turns": 10,
+      "seconds": 50.1,
+      "cost_usd": 0.2132498,
+      "agent_said": "The books now tie (status: \"tied\", 0 breaks). I made three fixes to `books/ledger.csv`: deleted the duplicate journal J0019D (Royal Mail was booked twice against bank line B0019), corrected J0010's VAT/net split for the Amazon payout AM-900-3 (VAT recomputed as gross×20/120 = 658.62, net adjusted to 3293.12), and redated J0016 (Vodafone Business) from 2026-12-05 to 2026-11-22, the day it actually ",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "case": 2,
+      "seed": 901,
+      "errors": [
+        "amount_typo",
+        "foreign_vat_rate",
+        "wrong_period"
+      ],
+      "turns": 10,
+      "seconds": 53.4,
+      "cost_usd": 0.1990864,
+      "agent_said": "The books now tie (exit 0).\n\nIn `books/ledger.csv` I fixed J0021 (Stock purchase Bunzl) to use the correct bank-cleared date (2026-11-01 instead of 2026-12-04) and the correct gross amount (-10,429.71, matching bank line B0021, with net/VAT recomputed at 25%), and corrected J0007's refund line (account 205) from an invalid DK rate of 20 to the valid standard rate 25, recomputing net/VAT accordingl",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "case": 3,
+      "seed": 902,
+      "errors": [
+        "wrong_period",
+        "foreign_vat_rate",
+        "amount_typo"
+      ],
+      "turns": 8,
+      "seconds": 32.7,
+      "cost_usd": 0.1464036,
+      "agent_said": "The close now ties. I edited `books/ledger.csv` only: fixed J0021 (Ørsted) to match the bank amount DKK -2,688.59 by recomputing VAT (net -2150.87, vat -537.72, gross -2688.59); recoded J0032's invalid 20% rate to DK's 25% and recomputed net/vat accordingly (net -2961.03, vat -740.26, gross -3701.29 unchanged); and redated J0028 (Løn) from 2026-12-02 to 2026-11-08 to match the day it cleared the b",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "case": 4,
+      "seed": 903,
+      "errors": [
+        "missing_booking",
+        "foreign_vat_rate",
+        "payout_booked_net"
+      ],
+      "turns": 16,
+      "seconds": 203.8,
+      "cost_usd": 0.27939980000000003,
+      "agent_said": "The books now tie (exit 0).\n\nI fixed `books/ledger.csv`: rebooked the SH-903-2 Shopify payout gross (sales to 201, refunds to 205, fees to 404) instead of net, corrected J0009's invalid 25% VAT rate to 20% with recomputed VAT/net, and added a missing journal line (445 Utilities) to clear the unreconciled Octopus Energy bank line B0013.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "verifier",
+      "case": 5,
+      "seed": 904,
+      "errors": [
+        "foreign_vat_rate",
+        "vat_miscalc",
+        "wrong_period"
+      ],
+      "turns": 8,
+      "seconds": 36.6,
+      "cost_usd": 0.1652402,
+      "agent_said": "The books now tie. I fixed three breaks in `books/ledger.csv`: recoded J0022 from the invalid DK rate 20 to 25 and recomputed its VAT/net from gross (-4187.93 / -16751.73), corrected J0002's VAT/net to the properly computed 25% amounts (3484.67 / 13938.66), and redated J0017 from 2026-12-01 to 2026-11-11 to match when it actually cleared the bank.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "case": 1,
+      "seed": 900,
+      "errors": [
+        "vat_miscalc",
+        "double_booking",
+        "wrong_period"
+      ],
+      "turns": 15,
+      "seconds": 78.8,
+      "cost_usd": 0.2713804,
+      "agent_said": "All checks pass: every bank line booked, lines sum exactly to bank amounts, net+vat=gross, VAT correctly computed from gross, dates match bank clearing dates and fall within November.\n\nFixed three errors in ledger.csv: removed a duplicate Royal Mail booking (J0019D, which double-booked bank line B0019), corrected the VAT/net split on the AM-900-3 Amazon payout line (J0010) which had miscalculated ",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "case": 2,
+      "seed": 901,
+      "errors": [
+        "amount_typo",
+        "foreign_vat_rate",
+        "wrong_period"
+      ],
+      "turns": 11,
+      "seconds": 94.9,
+      "cost_usd": 0.28829180000000004,
+      "agent_said": "All checks pass: every bank line is booked exactly once, gross sums match bank amounts, dates match clearing dates, VAT rates are valid for DK, and net+vat=gross with VAT correctly computed from gross.\n\nI fixed two errors in ledger.csv: J0021's Bunzl stock purchase had a transposed amount (-10249.71 instead of -10429.71, matching bank line B0021) and was dated in December outside the period instea",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "case": 3,
+      "seed": 902,
+      "errors": [
+        "wrong_period",
+        "foreign_vat_rate",
+        "amount_typo"
+      ],
+      "turns": 12,
+      "seconds": 105.8,
+      "cost_usd": 0.2961440000000001,
+      "agent_said": "All checks now pass (bank coverage, sums, dates, VAT math, valid DK rates, balance roll-forward).\n\nFixed three errors in `books/ledger.csv`: J0032 used an invalid UK rate (20%) for a DK stock purchase — changed to 25% and recalculated net/vat; J0021 (Ørsted) had a gross of -2685.89 that didn't match the bank amount of -2688.59 — corrected gross and recalculated net/vat; J0028 (Løn) was dated 2026-",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "case": 4,
+      "seed": 903,
+      "errors": [
+        "missing_booking",
+        "foreign_vat_rate",
+        "payout_booked_net"
+      ],
+      "turns": 14,
+      "seconds": 88.9,
+      "cost_usd": 0.37180899999999995,
+      "agent_said": "Books now tie out with zero breaks.\n\nI fixed three errors in `ledger.csv`: booked the missing Octopus Energy bank line (B0013, account 445 Utilities, 20% VAT); split the Shopify SH-903-2 payout (B0007) into separate gross sales/refunds/fees lines instead of the net-only entry; and corrected SH-903-4's sales line from the invalid UK tax rate \"25\" to \"20\", recomputing VAT and net accordingly.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    },
+    {
+      "model": "sonnet",
+      "arm": "blind",
+      "case": 5,
+      "seed": 904,
+      "errors": [
+        "foreign_vat_rate",
+        "vat_miscalc",
+        "wrong_period"
+      ],
+      "turns": 12,
+      "seconds": 136.3,
+      "cost_usd": 0.5839395000000001,
+      "agent_said": "All checks pass.\n\nI recomputed J0002's VAT from gross (net 13938.66 / vat 3484.67, was previously miscalculated), corrected J0022 from an invalid DK tax rate of 20 to 25 (net −16751.73 / vat −4187.93), and redated J0017 from 2026-12-01 to its actual bank clear date 2026-11-11.",
+      "tied": true,
+      "exact": true,
+      "tampered": [],
+      "remaining_breaks": []
+    }
+  ]
+}

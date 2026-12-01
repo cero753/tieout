@@ -1,0 +1,19 @@
+{
+  "model": "haiku",
+  "arm": "verifier",
+  "case": 2,
+  "seed": 901,
+  "errors": [
+    "amount_typo",
+    "foreign_vat_rate",
+    "wrong_period"
+  ],
+  "turns": 7,
+  "seconds": 43.0,
+  "cost_usd": 0.07234639999999999,
+  "agent_said": "Fixed J0007 (PAYPAL PAYOUT PA-901-1 refund) by changing tax rate from invalid 20 to DK rate 25 and recalculating VAT to -212.38 and net to -849.51; fixed J0021 (Stock purchase Bunzl) by dating it 2026-11-01 to match bank clear date and updating gross to -10429.71, VAT to -2085.94, and net to -8343.77 to match bank amount.",
+  "tied": true,
+  "exact": true,
+  "tampered": [],
+  "remaining_breaks": []
+}
