@@ -1,0 +1,21 @@
+[project]
+name = "tieout"
+version = "0.1.0"
+description = "A tie-out checker for agent-run month-end closes: recomputes the close from bank feeds, ledgers and marketplace settlements, and turns accountant corrections into checks that run on every client."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Kartik Bhardwaj", email = "kartikbhardwaj753@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+tieout = "tieout.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
