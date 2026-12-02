@@ -4,6 +4,8 @@
 
 A month close that looks done but does not reconcile should never reach a customer.
 
+**[Slides: tieout in 12 slides (PDF)](docs/tieout-deck.pdf)**
+
 `tieout` is a verifier for AI agents that do bookkeeping. After an agent closes a month, it runs `tieout check`. tieout recomputes the close independently from the raw inputs (bank statement, ledger, marketplace settlement reports) and prints every place the books do not tie. The output is JSON with the rows involved and a fix hint. It exits 0 only when the close ties.
 
 It also turns accountant corrections into checks. When an accountant says "AWS is hosting, not general expenses", that becomes a rule. The rule sweeps every client's books for the same mistake, then runs on every future close.
